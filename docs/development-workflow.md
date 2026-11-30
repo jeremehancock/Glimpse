@@ -57,7 +57,7 @@ workflow would find the version unreleased and publish
 `bozodev/glimpse-media-viewer:1.3.0` over the existing one — different code under
 a tag someone may have pinned.
 
-`/ship` checks for this before opening a release PR. Don't route around it, and
+`/shipit` checks for this before opening a release PR. Don't route around it, and
 don't delete `v1.3.0`.
 
 ### The publish bootstrap — `docker-publish.yml` may not be registered
@@ -190,7 +190,7 @@ up `CLAUDE.md`, the `.claude/` commands, and the OpenSpec context automatically.
   repo, with links to them in `.claude/skills/` so Claude Code finds them:
   `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change`,
   `/openspec-update-change`, `/openspec-sync-specs`, `/openspec-archive-change`.
-- **`.claude/commands/ship.md`** — `/ship`, the release state machine.
+- **`.claude/commands/shipit.md`** — `/shipit`, the release state machine.
 - **`CLAUDE.md`** — loaded into every Claude Code session automatically.
 
 ### Install the OpenSpec CLI
@@ -204,7 +204,7 @@ openspec update         # after upgrading the CLI: regenerate .agents/skills and
 ### The mental model
 
 ```
-idea ─▶ /openspec-explore ─▶ /openspec-propose ─▶ (review) ─▶ /openspec-apply-change ─▶ /ship ─▶ /openspec-archive-change
+idea ─▶ /openspec-explore ─▶ /openspec-propose ─▶ (review) ─▶ /openspec-apply-change ─▶ /shipit ─▶ /openspec-archive-change
              (think)        (write spec)      (you)      (build code)          (fold into specs)
 ```
 
@@ -228,7 +228,7 @@ on. Never invent a capability named after the change itself.
 | `/openspec-update-change` | Revise an existing change's artifacts and keep them coherent. |
 | `/openspec-sync-specs` | Sync a change's delta specs into the main specs without archiving. |
 | `/openspec-archive-change` | Finalize a completed change and fold its deltas into the specs. |
-| `/ship` | Everything after `apply`: gates, commit, archive, PR, resync. |
+| `/shipit` | Everything after `apply`: gates, commit, archive, PR, resync. |
 
 Reach for `/openspec-propose` by default. `/openspec-explore` earns its cost when you
 can't yet state what should be true once the work is done. For a bug with a
@@ -305,7 +305,7 @@ So a release is: **bump `VERSION` on `dev`, then merge `dev` → `main`.**
 [ ] dev synced with main
 ```
 
-`/ship` walks this list for you and will not skip the bump. Leaving `VERSION`
+`/shipit` walks this list for you and will not skip the bump. Leaving `VERSION`
 equal to the latest tag is the quiet failure to watch for: the merge still
 publishes `:latest`, so nothing looks wrong, but no pinned image, tag, or
 GitHub Release is created.
@@ -343,7 +343,7 @@ openspec list
 openspec validate <change>
 /openspec-propose      <name-or-description>
 /openspec-apply-change  <change>
-/ship
+/shipit
 
 # Branch → image tag
 #   dev   → bozodev/glimpse-media-viewer:dev                (test)
@@ -374,5 +374,5 @@ Glimpse/
 ├─ docs/                  # this file + docker.md
 ├─ openspec/              # config.yaml, specs/, changes/
 ├─ .agents/skills/        # the OpenSpec skills (/openspec-*)
-└─ .claude/               # /ship, plus links to the OpenSpec skills
+└─ .claude/               # /shipit, plus links to the OpenSpec skills
 ```
