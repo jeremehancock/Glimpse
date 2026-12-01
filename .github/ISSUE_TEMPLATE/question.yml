@@ -1,0 +1,33 @@
+name: I have a question
+description: Not sure how to set something up, or whether Glimpse can do something? Ask here.
+labels: ['question']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Happy to help. The README's [Troubleshooting](https://github.com/jeremehancock/Glimpse#-troubleshooting)
+        section answers the most common ones, so it's worth a quick look first.
+
+        **Never paste a Plex token or a Jellyfin or Emby API key.** Double-check anything you copy from your
+        `docker-compose.yml` or `.env`.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you've tried so far
+      description: Anything you've already checked or changed, so the answer doesn't repeat it.
+  - type: dropdown
+    id: server
+    attributes:
+      label: Media server
+      description: Which server do you use Glimpse with?
+      multiple: true
+      options:
+        - Plex
+        - Jellyfin
+        - Emby
