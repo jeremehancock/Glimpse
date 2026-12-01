@@ -12,7 +12,7 @@ Detail lives elsewhere — this file is only what's expensive to get wrong:
 | Branch/release flow, OpenSpec commands, toolchain | [docs/development-workflow.md](docs/development-workflow.md) |
 | The Docker image, the entrypoint, the local smoke test | [docs/docker.md](docs/docker.md) |
 | Project context + the capability map | `openspec/config.yaml` |
-| The release state machine and its guardrails | `.claude/commands/ship.md` |
+| The release state machine and its guardrails | `.claude/commands/shipit.md` |
 
 ## `docker-compose.yml` is frozen
 
@@ -44,7 +44,7 @@ Every capability is defined by an OpenSpec spec **before** it is built. Don't
 start writing code from a bare description.
 
 ```
-/openspec-explore → /openspec-propose → (you review) → /openspec-apply-change → /ship → /openspec-archive-change
+/openspec-explore → /openspec-propose → (you review) → /openspec-apply-change → /shipit → /openspec-archive-change
 ```
 
 - A change MUST target an existing capability from the map in
@@ -58,19 +58,19 @@ start writing code from a bare description.
 - Tests are written alongside the implementation and verified at the end of a
   change, not first. Implementation tasks precede their test tasks.
 
-## `/ship` owns everything after `/openspec-apply-change`
+## `/shipit` owns everything after `/openspec-apply-change`
 
 Commit, push, VERSION bump, archive, PR, resync. **Use it — don't hand-roll
 those steps.** It detects the current state and does the next right thing, so
 it's safe to run at any point and again later. Running the steps manually
 bypasses its guardrails, which is the main way this project gets broken.
 
-`/ship` does not write code — if tasks are incomplete it stops and sends you
+`/shipit` does not write code — if tasks are incomplete it stops and sends you
 back to `/openspec-apply-change`. It never merges a PR, and never bumps `VERSION` without
 asking. `ship.md` is the authority on all of that; don't second-guess it from
 here.
 
-Two rules that hold **even when you aren't running `/ship`**:
+Two rules that hold **even when you aren't running `/shipit`**:
 
 - **Never archive before the user has validated the `:dev` image.** Archiving
   rewrites `openspec/specs/`, the source of truth.
@@ -127,7 +127,7 @@ are merged on GitHub, so the local `main` ref is usually stale (use
 `git fetch origin main:main` before comparing).
 
 `VERSION` is load-bearing: it drives the pinned image tag, the git tag, and the
-GitHub Release. Don't edit it outside `/ship`.
+GitHub Release. Don't edit it outside `/shipit`.
 
 **`VERSION` must always bump past what Docker Hub already carries.** It describes
 what is published, not what the git history contains — Docker Hub held tags up to
@@ -135,7 +135,7 @@ what is published, not what the git history contains — Docker Hub held tags up
 `v1.3.0` and `v1.4.0` are now pushed and load-bearing: the publish workflow reads
 `VERSION`, and a version with no matching tag is treated as unreleased. Merging
 with `VERSION` unchanged republishes that tag over the existing image with
-different code. `/ship` checks for this; don't route around it, and don't delete
+different code. `/shipit` checks for this; don't route around it, and don't delete
 those tags.
 
 ## Code conventions

@@ -1,6 +1,6 @@
 # Quality gates. CI runs exactly these on every push (plus a Docker build and a
 # container smoke test, which cannot run before the image exists). Keep them
-# green — /ship refuses to commit through a failure.
+# green — /shipit refuses to commit through a failure.
 #
 #   make lint   ruff check + ruff format --check + eslint + prettier --check
 #   make test   pytest
