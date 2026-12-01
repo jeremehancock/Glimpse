@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup help and common problems
+    url: https://github.com/jeremehancock/Glimpse#-troubleshooting
+    about: Finding your token, viewing logs, forcing a re-import, and fixes for the usual problems.
