@@ -1,0 +1,34 @@
+name: I'd like Glimpse to…
+description: Suggest something new, or a change to how something works.
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Two things are out of scope by design: Glimpse never changes anything on your media
+        server (no marking watched, no editing, no deleting), and it has no login. Ideas that need either one are
+        unlikely to be added.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+      description: Describe what Glimpse would do. A rough sketch or a screenshot from another app is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: What you're trying to do today, and what gets in the way.
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Media server
+      description: Which server do you use Glimpse with?
+      multiple: true
+      options:
+        - Plex
+        - Jellyfin
+        - Emby
