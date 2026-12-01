@@ -1,0 +1,61 @@
+name: Something looks wrong
+description: Movies or shows missing or out of date, wrong artwork or details, a page that won't load, or Glimpse not starting.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. Glimpse is tested against a handful of libraries, so edge cases like yours are how it gets better.
+
+        **Never paste a Plex token or a Jellyfin or Emby API key.** Glimpse's log never shows them, but
+        double-check anything you copy from elsewhere, such as your `docker-compose.yml` or `.env`.
+  - type: input
+    id: version
+    attributes:
+      label: Glimpse image
+      description: |
+        The tag in your compose file (usually `latest`), plus the build it is running. Get the build with
+        `docker inspect glimpse-media-viewer --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}'`
+      placeholder: latest, 496d877
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: Media server
+      description: Which server is this about? Pick more than one if it happens on each.
+      multiple: true
+      options:
+        - Plex
+        - Jellyfin
+        - Emby
+    validations:
+      required: true
+  - type: input
+    id: server-version
+    attributes:
+      label: Media server version
+      placeholder: Jellyfin 10.11.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What Glimpse shows, and what it should show
+      description: For example a movie that is missing, a show with the wrong poster, or an error message on the page.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: Only if the problem is in the page itself, such as layout, swiping or trays.
+      placeholder: Safari on iPhone 15, or Chrome 131 on Windows
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The output of `docker logs glimpse-media-viewer`, especially the lines from the last import.
+        Restarting the container only re-imports a server whose URL, token or excluded libraries changed.
+      render: text
