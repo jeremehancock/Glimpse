@@ -13,6 +13,7 @@ exist only when someone runs them.
 | `browser.py` | Drive a real Chromium over CDP and measure the rendered page |
 | `seed_library.py` | Generate a fake library snapshot at any size |
 | `grid_metrics.py` | Measure the media grid's cost — nodes, frame rate, invisible cards |
+| `render_icons.py` | Draw every icon under `web/images/` (and `web/favicon.ico`) from the one logo drawing |
 
 ## Why these are committed rather than written per session
 
@@ -133,3 +134,26 @@ driver's cost reads as the feature's.
   `nginx_requests()`, which reads the container's own access log.
 
 Requires `chromium` on `PATH` and `websocket-client` installed.
+
+## `render_icons.py`: the icons are outputs
+
+Every icon file in `web/images/`, `web/images/jellyfin/` and `web/images/emby/`
+(the `logo.svg`, every favicon, `logo.png`, the launcher icons) and
+`web/favicon.ico` is written by this script from the single drawing at its top.
+Never edit one by hand: the next run overwrites it, and
+`tests/test_icon_set.py` fails if the three `logo.svg` files stop matching each
+other. To change the logo, change the drawing (or a colour in `ACCENTS`) and run:
+
+    python3 tools/render_icons.py
+
+The rendered files are committed; nothing renders them at build or boot time.
+It draws two shapes. Favicons, `logo.png` and `logo.svg` are the rounded square
+as drawn. The launcher icons (`apple-touch-icon.png`, `android-chrome-*`,
+`glimpse-icon.png`) are an opaque full square with the logo shrunk to fit the
+circle Android crops them to, and the script stops with an error if any part of
+the logo reaches outside it.
+
+`web/images/icon/` and `web/images/icons/` are the media servers' own brand
+icons. This script does not touch them.
+
+Requires `rsvg-convert` (librsvg) on `PATH` and Pillow installed.
