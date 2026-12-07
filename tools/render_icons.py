@@ -42,7 +42,6 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web'
 
 BACKGROUND = '#1c1e24'
-SCREEN = '#30333c'
 
 # The server identities and their accents. The same three colourways the icon
 # sets have always used; the folder is where the page and the manifest look.
@@ -59,8 +58,8 @@ DRAWING = """\
   <!-- the eye: a glimpse of the library -->
   <path d="M6 32 C15 13 49 13 58 32 C49 51 15 51 6 32 Z"
         fill="none" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>
-  <!-- the screen it is looking at, with the play button -->
-  <rect x="20" y="22" width="24" height="20" rx="5" fill="{screen}"/>
+  <!-- the play button it is looking at. No box behind it: the inside of the
+       eye is the same background as the outside, so nothing competes with it -->
   <path d="M28 26.5 L38.5 32 L28 37.5 Z"
         fill="{accent}" stroke="{accent}" stroke-width="2" stroke-linejoin="round"/>
 """
@@ -86,7 +85,7 @@ def folder(server: str) -> Path:
 
 
 def mark_svg(accent: str) -> str:
-    body = DRAWING.format(accent=accent, background=BACKGROUND, screen=SCREEN)
+    body = DRAWING.format(accent=accent, background=BACKGROUND)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" '
         f'role="img" aria-label="Glimpse">\n{body}</svg>\n'
@@ -96,7 +95,7 @@ def mark_svg(accent: str) -> str:
 def full_bleed_svg(accent: str) -> str:
     # The rounded square is the same colour as the square behind it, so its
     # corners vanish and nothing else has to be redrawn for this shape.
-    body = DRAWING.format(accent=accent, background=BACKGROUND, screen=SCREEN)
+    body = DRAWING.format(accent=accent, background=BACKGROUND)
     s = FULL_BLEED_SCALE
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n'

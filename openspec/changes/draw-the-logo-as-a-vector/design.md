@@ -11,7 +11,9 @@ filename inside the server's folder, so redrawing the files in place changes
 nothing about how they are found.
 
 The approved drawing is a 64x64 viewBox: a `#1c1e24` square with `rx="12"`, an
-eye outline (stroke 5), a `#30333c` screen and a play triangle in the accent.
+eye outline (stroke 5) and a play triangle in the accent. A `#30333c` box
+behind the play button was dropped after review: a second background inside the
+eye read as a distraction rather than as a screen.
 The drafts are in the session scratchpad; implementation copies them in.
 
 `nothing in web/ is built or bundled` holds: rendering happens on a developer's

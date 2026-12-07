@@ -17,7 +17,7 @@ browser that asks for the large icon gets the app shell back instead of an image
 ## What Changes
 
 - A vector logo per server identity, drawn in the family style: the eye with a
-  play button on a dark screen, no text, legible at 16px. Gold `#e5a00d` for
+  play button inside it, no text, legible at 16px. Gold `#e5a00d` for
   Plex, blue `#00a4dc` for Jellyfin, green `#52b54b` for Emby, the same three
   colourways the raster sets already use. Each lives beside its icon set as
   `logo.svg` (`images/`, `images/jellyfin/`, `images/emby/`).
