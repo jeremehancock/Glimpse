@@ -1758,10 +1758,19 @@
             }
         }
 
+        /* The logo's square (#1c1e24) is nearly the header's colour (#242424),
+           so its edge vanished and the mark read as a floating eye. A 1px light
+           ring and a soft shadow lift it off the header: the same values the
+           CLIX site gives its logos, so the family's apps look like one family.
+           A spread shadow, not a border: it takes no space, so the header
+           layout does not move, and it follows the border-radius. */
         .logo-icon img {
             height: 50px;
             border-radius: 20%;
             margin-top: 15px;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.14),
+                0 6px 16px rgba(0, 0, 0, 0.35);
         }
 
         /* Server Toggle Styles */

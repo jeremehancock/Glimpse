@@ -335,7 +335,7 @@ Glimpse/
 │   ├── offline.html          # Offline fallback page
 │   └── images/               # Icons and images (drawn by tools/render_icons.py)
 │       ├── logo.svg                    # The Glimpse logo (Plex gold), the source of every icon
-│       ├── logo.png                    # Header logo (128×128); mount your own over it
+│       ├── logo.png                    # Header logo (128×128); mount your own over it (shown with rounded corners and a light ring)
 │       ├── android-chrome-192x192.png  # App icon (192×192)
 │       ├── android-chrome-512x512.png  # App icon (512×512)
 │       ├── apple-touch-icon.png        # Apple Touch icon (180×180)
