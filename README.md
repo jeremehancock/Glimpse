@@ -333,26 +333,22 @@ Glimpse/
 │   ├── manifest.json         # PWA manifest (regenerated at startup per server)
 │   ├── sw.js                 # Service worker for PWA functionality
 │   ├── offline.html          # Offline fallback page
-│   └── images/               # Icons and images
-│       ├── icon.png          # Original app icon
+│   └── images/               # Icons and images (drawn by tools/render_icons.py)
+│       ├── logo.svg                    # The Glimpse logo (Plex gold), the source of every icon
+│       ├── logo.png                    # Header logo (128×128); mount your own over it
 │       ├── android-chrome-192x192.png  # App icon (192×192)
 │       ├── android-chrome-512x512.png  # App icon (512×512)
-│       ├── apple-touch-icon.png        # Apple Touch icon (180x180)
+│       ├── apple-touch-icon.png        # Apple Touch icon (180×180)
+│       ├── glimpse-icon.png            # App icon (1024×1024)
 │       ├── favicon.ico                 # Favicon
-│       ├── favicon-16x16.png           # Favicon (16x16)
-│       ├── favicon-32x32.png           # Favicon (32x32)
+│       ├── favicon-16x16.png           # Favicon (16×16)
+│       ├── favicon-32x32.png           # Favicon (32×32)
 │       ├── icons/                      # Server icons for the switcher
 │       │   ├── plex.png                # Plex server icon
 │       │   ├── jellyfin.png            # Jellyfin server icon
 │       │   └── emby.png                # Emby server icon
-│       ├── jellyfin/                   # Jellyfin-specific themed icons
-│       │   ├── android-chrome-192x192.png
-│       │   ├── android-chrome-512x512.png
-│       │   └── apple-touch-icon.png
-│       └── emby/                       # Emby-specific themed icons
-│           ├── android-chrome-192x192.png
-│           ├── android-chrome-512x512.png
-│           └── apple-touch-icon.png
+│       ├── jellyfin/                   # The same icon set in Jellyfin blue
+│       └── emby/                       # The same icon set in Emby green
 │
 ├── config/
 │   ├── entrypoint.sh         # Container entrypoint script

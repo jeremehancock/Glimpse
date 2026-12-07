@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Glimpse">
+  <rect width="64" height="64" rx="12" fill="#1c1e24"/>
+  <!-- the eye: a glimpse of the library -->
+  <path d="M6 32 C15 13 49 13 58 32 C49 51 15 51 6 32 Z"
+        fill="none" stroke="#e5a00d" stroke-width="5" stroke-linejoin="round"/>
+  <!-- the play button it is looking at. No box behind it: the inside of the
+       eye is the same background as the outside, so nothing competes with it -->
+  <path d="M28 26.5 L38.5 32 L28 37.5 Z"
+        fill="#e5a00d" stroke="#e5a00d" stroke-width="2" stroke-linejoin="round"/>
+</svg>

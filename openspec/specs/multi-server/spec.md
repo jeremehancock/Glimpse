@@ -6,7 +6,9 @@ Plex, Jellyfin and Emby are configured, correcting a `PRIMARY_SERVER` that names
 one that is not, choosing the active server from the URL path, switching between
 servers, and giving each server its own theme, page title and icons from the
 first paint.
+
 ## Requirements
+
 ### Requirement: PRIMARY_SERVER is corrected when it names an unusable server
 
 The entrypoint SHALL resolve `PRIMARY_SERVER` against the credentials actually
@@ -166,7 +168,13 @@ Palettes: Plex `#e5a00d` primary and `#f1b020` hover; Jellyfin `#00a4dc` and
 
 The application SHALL point its icon links at the active server's icon set,
 `images/<server>/` for Jellyfin and Emby and `images/` for Plex, and SHALL use
-that server's logo in the header.
+that server's logo in the header. The icon links include the vector favicon
+(`logo.svg`) alongside the raster ones, so a browser that prefers a vector
+favicon shows the active server's.
+
+The header logo SHALL be read from `logo.png` in the active server's folder.
+For Plex that is `/images/logo.png`, the file the frozen compose surface lets a
+user mount over, so the header never reads the vector logo in its place.
 
 Icons are the one part of theming a custom property cannot express, a
 `<link rel="icon">` requiring a real address.
@@ -174,8 +182,8 @@ Icons are the one part of theming a custom property cannot express, a
 #### Scenario: Icons for a non-default server
 
 - **WHEN** the active server is Emby
-- **THEN** the apple touch icon and both favicon links SHALL resolve under
-  `images/emby/`
+- **THEN** the apple touch icon, both favicon links and the vector favicon link
+  SHALL resolve under `images/emby/`
 
 #### Scenario: Icons for the default server
 
@@ -250,4 +258,3 @@ and a server has nothing to count.
 
 - **WHEN** the server switcher is opened
 - **THEN** no destination SHALL display a count
-
