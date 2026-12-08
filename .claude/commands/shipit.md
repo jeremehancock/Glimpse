@@ -200,6 +200,12 @@ So never assume a publish ran. After every push that should publish (a push to `
    ```bash
    gh run list --workflow docker-publish.yml --limit 3 --json databaseId,createdAt,status,conclusion,displayTitle
    ```
+   Match a run to your push by `createdAt` (after CI finished), never by `headSha` or `headBranch`. A run
+   started by another workflow finishing is labelled with `main` and the default branch's latest commit,
+   even when it publishes `:dev` for the new `dev` commit. Its `displayTitle` (`Publish :dev` or
+   `Publish :latest`) says which tag it publishes; to see the commit it built, read the `ref:` of its
+   checkout step in `gh run view <id> --log`. Filtering by your own commit finds nothing and makes a
+   publish that already ran look missing (Marquee, 2026-12-08), which invites starting a second one.
 3. If none started, start it by hand on the same branch. This is the workflow's own manual override and
    builds the branch's current commit (on `main` with a new `VERSION`, it does the full release):
    ```bash
