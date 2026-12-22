@@ -1,5 +1,6 @@
 .git
 .github
+.agents
 .claude
 openspec
 docs
